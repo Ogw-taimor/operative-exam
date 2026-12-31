@@ -9,12 +9,55 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 .filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 20px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:13px}.filter label{font-size:10px;font-weight:800;letter-spacing:.14em;color:#666}.filter select{min-width:260px;max-width:100%;padding:10px 36px 10px 12px;border:1px solid #ccc;border-radius:9px;background:#fff;color:#111;font:600 13px 'DM Sans',sans-serif}.filter span{font-size:12px;color:#666}
 .question{background:#fff;border:1px solid #e2e2e2;border-radius:16px;padding:22px;margin:13px 0;box-shadow:0 5px 18px #00000008}.qtop{display:flex;justify-content:space-between;gap:12px;color:#777;font-size:12px;margin-bottom:15px;align-items:center}.num{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:20px;background:#111;color:white}.qtext{font-size:17px;line-height:1.6;font-weight:700;margin:0 0 17px}.options{display:grid;gap:9px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:11px;background:#fff;border:1px solid #ddd;color:#111;transition:.15s}.option:hover:not(:disabled){border-color:#111;transform:translateY(-1px)}.option input{margin-top:5px;accent-color:#111}.option.correct{border-color:#168447;background:#e3f5e9;color:#126b37;font-weight:700}.option.wrong{border-color:#c83c3c;background:#fff0f0;color:#a52222;font-weight:700}.option:disabled{cursor:default}.explain{margin-top:13px;padding:12px 14px;border-radius:10px;background:#f1f1f1;color:#222;font-size:13px;line-height:1.7}.answer-key{font-weight:800;color:#126b37;margin-top:12px;font-size:13px}
 @media(max-width:600px){header{padding:28px 17px 20px}.wrap{padding:0 14px 48px}.question{padding:17px}.qtext{font-size:16px}.tab{flex:1;padding:10px 8px;font-size:13px}.intro h2{font-size:20px}.option{padding:12px;font-size:14px}.qtop{align-items:flex-start}.filter{align-items:stretch;flex-direction:column;gap:8px}.filter select{width:100%;min-width:0}}
+
+/* Study buddy cat */
+#study-cat{position:fixed;right:18px;bottom:16px;z-index:8;width:104px;height:132px;display:grid;place-items:end center;pointer-events:none}
+#study-cat .cat-button{pointer-events:auto;position:relative;width:100px;height:116px;border:0;background:transparent;padding:0;filter:drop-shadow(0 7px 5px #0002);cursor:pointer;transform-origin:50% 90%}
+#study-cat .cat-body{position:absolute;bottom:3px;left:24px;width:56px;height:57px;border-radius:48% 48% 42% 42%;background:linear-gradient(135deg,#fff 4%,#e9e9e9 55%,#bdbdbd);box-shadow:inset -7px -5px 0 #00000012,inset 5px 4px 0 #fff}
+#study-cat .cat-head{position:absolute;bottom:43px;left:17px;width:70px;height:62px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#fff 5%,#eee 60%,#c8c8c8);box-shadow:inset -6px -5px 0 #00000012,0 3px 4px #0002}
+#study-cat .ear{position:absolute;top:-8px;width:25px;height:29px;background:linear-gradient(135deg,#eee,#bbb);clip-path:polygon(50% 0,100% 100%,0 82%);z-index:-1}
+#study-cat .ear.left{left:3px;transform:rotate(-12deg)}#study-cat .ear.right{right:3px;transform:rotate(12deg)}
+#study-cat .ear:after{content:"";position:absolute;inset:7px 6px 5px;background:#ef9cae;clip-path:polygon(50% 0,100% 100%,0 82%)}
+#study-cat .eye{position:absolute;top:26px;width:6px;height:9px;border-radius:50%;background:#242424}
+#study-cat .eye.left{left:20px}#study-cat .eye.right{right:20px}
+#study-cat .muzzle{position:absolute;left:29px;top:37px;width:12px;height:8px;border-radius:50%;background:#f2a0ad}
+#study-cat .mouth{position:absolute;left:32px;top:43px;width:8px;height:5px;border-bottom:1.5px solid #555;border-radius:0 0 50% 50%}
+#study-cat .whiskers{position:absolute;top:41px;width:17px;height:1px;background:#999}
+#study-cat .whiskers.l{left:2px;transform:rotate(9deg)}#study-cat .whiskers.r{right:2px;transform:rotate(-9deg)}
+#study-cat .paw{position:absolute;bottom:0;width:23px;height:17px;border-radius:50%;background:linear-gradient(#fff,#cfcfcf);box-shadow:inset 0 -3px 0 #00000012}
+#study-cat .paw.l{left:24px}#study-cat .paw.r{right:24px}
+#study-cat .tail{position:absolute;right:7px;bottom:17px;width:30px;height:38px;border:7px solid #d0d0d0;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(28deg);transform-origin:bottom left}
+#study-cat .cat-shadow{position:absolute;bottom:0;width:66px;height:9px;border-radius:50%;background:#00000018;filter:blur(3px)}
+#study-cat .speech{position:absolute;right:82px;bottom:70px;width:max-content;max-width:min(230px,65vw);padding:10px 13px;border-radius:14px 14px 3px 14px;background:#171717;color:#fff;font:700 12px/1.5 'DM Sans',sans-serif;box-shadow:0 5px 18px #0002;opacity:0;transform:translateY(8px) scale(.92);transform-origin:bottom right;transition:.2s;pointer-events:none}
+#study-cat.show-message .speech{opacity:1;transform:translateY(0) scale(1)}
+#study-cat.dance .cat-button{animation:cat-dance .48s ease-in-out 4}
+#study-cat.cry .cat-button{animation:cat-cry .55s ease-in-out 3}
+#study-cat.cry .eye{height:5px;top:28px}
+#study-cat.cry .mouth{border:0;border-top:2px solid #555;border-radius:50%;top:45px}
+#study-cat.dance .tail{animation:tail-wag .25s ease-in-out 8 alternate}
+#study-cat.cry:after{content:"💧";position:absolute;top:28px;right:12px;font-size:16px;animation:tear-fall .7s ease 2}
+@keyframes cat-dance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-13deg) translateY(-9px)}50%{transform:rotate(13deg) translateY(-5px)}75%{transform:rotate(-8deg) translateY(-11px)}}
+@keyframes cat-cry{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-5deg)}75%{transform:translateX(5px) rotate(5deg)}}
+@keyframes tail-wag{to{transform:rotate(65deg)}}
+@keyframes tear-fall{0%{opacity:0;transform:translateY(-5px)}30%{opacity:1}100%{opacity:0;transform:translateY(18px)}}
+@media(max-width:600px){#study-cat{right:7px;bottom:8px;transform:scale(.84);transform-origin:bottom right}}
+
 </style></head><body>
 <div id="intro"><span>A<span style="color:#aaa">.</span>Qady.</span></div>
 <header><div class="eyebrow">Operative Dentistry • Revision hub</div><div class="brand">A.Qady</div><p class="sub">Operative Dentistry question bank — practice by lecture.</p><div class="stats"><div class="stat"><strong id="total">76</strong> MCQs</div><div class="stat"><strong>2</strong> Study modes</div><div class="stat"><strong>6</strong> Lectures</div></div></header>
 <main class="wrap"><nav class="tabs"><button class="tab active" data-tab="solve">Solve MCQs</button><button class="tab" data-tab="answered">Answered</button></nav>
 <section id="solve" class="panel active"><div class="intro"><h2>MCQ Questions</h2><div class="actions"><span class="count" id="progress">0 / 76 answered</span><button class="reset" id="reset">↻ Restart MCQs</button></div></div><div class="filter"><label for="lecture">CHOOSE LECTURE</label><select id="lecture"><option value="all">All lectures</option></select><span id="shown">Showing all MCQs</span></div><div id="solve-list"></div></section>
 <section id="answered" class="panel"><div class="intro"><h2>Answer key & explanations</h2><span class="count">All correct answers are always visible</span></div><div class="filter"><label for="lecture-key">CHOOSE LECTURE</label><select id="lecture-key"><option value="all">All lectures</option></select></div><div id="key-list"></div></section></main>
+
+<div id="study-cat" aria-live="polite">
+  <div class="speech" id="cat-speech">هطلع مياو أمك… كمل مذاكرة 🐾</div>
+  <button class="cat-button" id="cat-button" type="button" aria-label="اضغط على القطة">
+    <span class="cat-shadow"></span><span class="tail"></span>
+    <span class="cat-body"></span><span class="paw l"></span><span class="paw r"></span>
+    <span class="cat-head"><span class="ear left"></span><span class="ear right"></span><span class="eye left"></span><span class="eye right"></span><span class="muzzle"></span><span class="mouth"></span><span class="whiskers l"></span><span class="whiskers r"></span></span>
+  </button>
+</div>
+
 <script>
 const L=['01. Dental Ergonomics','02. Introduction','03. Tooth Histology & Physiology','04. Instruments & Instrumentation','05. Fundamentals of Tooth Preparation','06. Dental Amalgam'];
 const Q=[
@@ -332,7 +375,23 @@ function card(q,i,answered){
 function populateFilters(){for(const id of ['lecture','lecture-key']){const el=document.getElementById(id);el.innerHTML='<option value="all">All lectures ('+Q.length+')</option>'+L.map((x,i)=>'<option value="'+i+'">'+x+' ('+Q.filter(q=>q[3]===i).length+')</option>').join('');el.addEventListener('change',()=>filter(id==='lecture'?'solve-list':'key-list',el.value));}}
 function filter(list,value){let n=0;document.querySelectorAll('#'+list+' .question').forEach(c=>{const show=value==='all'||c.dataset.lec===value;c.hidden=!show;if(show)n++});if(list==='solve-list'){document.getElementById('shown').textContent='Showing '+n+' MCQs';progress();}}
 function progress(){const visible=[...document.querySelectorAll('#solve-list .question:not([hidden])')];const n=visible.filter(c=>c.querySelector('input:disabled')).length;document.getElementById('progress').textContent=n+' / '+visible.length+' answered';}
-document.addEventListener('change',e=>{if(!e.target.matches('#solve-list input[type=radio]'))return;const i=+e.target.name.slice(1),q=Q[i],chosen=+e.target.value,card=document.getElementById('q'+i);card.querySelectorAll('.option').forEach((o,j)=>{o.classList.toggle('correct',j===q[2]);o.classList.toggle('wrong',j===chosen&&j!==q[2]);o.querySelector('input').disabled=true});const f=document.getElementById('fb'+i);f.hidden=false;f.innerHTML=(chosen===q[2]?'<b style="color:#168447">Correct!</b>':'<b style="color:#b22">Incorrect. Correct answer: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'</b>')+'<br>'+explanations[i];progress();});
+
+const studyCat=document.getElementById('study-cat');
+let catMessageTimer;
+function catReact(correct){
+  studyCat.classList.remove('dance','cry','show-message');
+  void studyCat.offsetWidth;
+  studyCat.classList.add(correct?'dance':'cry');
+  clearTimeout(catMessageTimer);
+  catMessageTimer=setTimeout(()=>studyCat.classList.remove('dance','cry'),2400);
+}
+document.getElementById('cat-button').addEventListener('click',()=>{
+  studyCat.classList.add('show-message');
+  clearTimeout(catMessageTimer);
+  catMessageTimer=setTimeout(()=>studyCat.classList.remove('show-message'),2600);
+});
+
+document.addEventListener('change',e=>{if(!e.target.matches('#solve-list input[type=radio]'))return;const i=+e.target.name.slice(1),q=Q[i],chosen=+e.target.value,card=document.getElementById('q'+i);card.querySelectorAll('.option').forEach((o,j)=>{o.classList.toggle('correct',j===q[2]);o.classList.toggle('wrong',j===chosen&&j!==q[2]);o.querySelector('input').disabled=true});const f=document.getElementById('fb'+i);f.hidden=false;f.innerHTML=(chosen===q[2]?'<b style="color:#168447">Correct!</b>':'<b style="color:#b22">Incorrect. Correct answer: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'</b>')+'<br>'+explanations[i];catReact(chosen===q[2]);progress();});
 document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('#solve-list .question').forEach(c=>{c.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});c.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));const f=c.querySelector('.explain');f.hidden=true;f.textContent=''});progress();document.getElementById('solve').scrollIntoView({behavior:'smooth'});});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
 render();populateFilters();
