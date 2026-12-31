@@ -84,9 +84,7 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 @keyframes real-cat-cry{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
 @media(max-width:600px){#study-cat{right:2px;bottom:2px;transform:scale(.8);transform-origin:bottom right}}
 
-
 #study-cat .cat-load-notice{position:absolute;right:0;bottom:125px;width:145px;padding:8px 10px;border-radius:10px;background:#171717;color:#fff;font:700 11px/1.4 'DM Sans',sans-serif;text-align:center;z-index:4}
-#study-cat.cat-load-error .cat-button{display:none}
 </style></head><body>
 <div id="intro"><span>A<span style="color:#aaa">.</span>Qady.</span></div>
 <header><div class="eyebrow">Operative Dentistry • Revision hub</div><div class="brand">A.Qady</div><p class="sub">Operative Dentistry question bank — practice by lecture.</p><div class="stats"><div class="stat"><strong id="total">76</strong> MCQs</div><div class="stat"><strong>2</strong> Study modes</div><div class="stat"><strong>6</strong> Lectures</div></div></header>
@@ -430,7 +428,10 @@ document.getElementById('cat-button').addEventListener('click',()=>{
 
 document.addEventListener('change',e=>{if(!e.target.matches('#solve-list input[type=radio]'))return;const i=+e.target.name.slice(1),q=Q[i],chosen=+e.target.value,card=document.getElementById('q'+i);card.querySelectorAll('.option').forEach((o,j)=>{o.classList.toggle('correct',j===q[2]);o.classList.toggle('wrong',j===chosen&&j!==q[2]);o.querySelector('input').disabled=true});const f=document.getElementById('fb'+i);f.hidden=false;f.innerHTML=(chosen===q[2]?'<b style="color:#168447">Correct!</b>':'<b style="color:#b22">Incorrect. Correct answer: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'</b>')+'<br>'+explanations[i];window.catReact?.(chosen===q[2]);progress();});
 document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('#solve-list .question').forEach(c=>{c.querySelectorAll('input').forEach(x=>{x.checked=false;x.disabled=false});c.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));const f=c.querySelector('.explain');f.hidden=true;f.textContent=''});progress();document.getElementById('solve').scrollIntoView({behavior:'smooth'});});
-document.querySelectorAl<script type="module">
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+render();populateFilters();
+</script>
+<script type="module">
 import * as THREE from 'https://esm.sh/three@0.161.0';
 import { GLTFLoader } from 'https://esm.sh/three@0.161.0/examples/jsm/loaders/GLTFLoader.js';
 
@@ -509,14 +510,6 @@ function animate(){
     const t = performance.now()/1000;
     danceBones.forEach((entry,i)=>{
       const side = i%2 ? -1 : 1;
-      entry.bone.rotation.x = entry.base.x + (dancing ? Math.sin(t*13+i)*0.65 : 0);
-      entry.bone.rotation.z = entry.base.z + (dancing ? side*(1.0+Math.sin(t*10+i)*0.18) : 0);
-    });
-  }
-  renderer.render(scene,camera);
-}
-animate();
-</script>ide = i%2 ? -1 : 1;
       entry.bone.rotation.x = entry.base.x + (dancing ? Math.sin(t*13+i)*0.65 : 0);
       entry.bone.rotation.z = entry.base.z + (dancing ? side*(1.0+Math.sin(t*10+i)*0.18) : 0);
     });
