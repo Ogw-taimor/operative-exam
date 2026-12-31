@@ -10,7 +10,6 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 .question{background:#fff;border:1px solid #e2e2e2;border-radius:16px;padding:22px;margin:13px 0;box-shadow:0 5px 18px #00000008}.qtop{display:flex;justify-content:space-between;gap:12px;color:#777;font-size:12px;margin-bottom:15px;align-items:center}.num{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:20px;background:#111;color:white}.qtext{font-size:17px;line-height:1.6;font-weight:700;margin:0 0 17px}.options{display:grid;gap:9px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:11px;background:#fff;border:1px solid #ddd;color:#111;transition:.15s}.option:hover:not(:disabled){border-color:#111;transform:translateY(-1px)}.option input{margin-top:5px;accent-color:#111}.option.correct{border-color:#168447;background:#e3f5e9;color:#126b37;font-weight:700}.option.wrong{border-color:#c83c3c;background:#fff0f0;color:#a52222;font-weight:700}.option:disabled{cursor:default}.explain{margin-top:13px;padding:12px 14px;border-radius:10px;background:#f1f1f1;color:#222;font-size:13px;line-height:1.7}.answer-key{font-weight:800;color:#126b37;margin-top:12px;font-size:13px}
 @media(max-width:600px){header{padding:28px 17px 20px}.wrap{padding:0 14px 48px}.question{padding:17px}.qtext{font-size:16px}.tab{flex:1;padding:10px 8px;font-size:13px}.intro h2{font-size:20px}.option{padding:12px;font-size:14px}.qtop{align-items:flex-start}.filter{align-items:stretch;flex-direction:column;gap:8px}.filter select{width:100%;min-width:0}}
 
-/* Study buddy cat */
 #study-cat{position:fixed;right:18px;bottom:16px;z-index:8;width:104px;height:132px;display:grid;place-items:end center;pointer-events:none}
 #study-cat .cat-button{pointer-events:auto;position:relative;width:100px;height:116px;border:0;background:transparent;padding:0;filter:drop-shadow(0 7px 5px #0002);cursor:pointer;transform-origin:50% 90%}
 #study-cat .cat-body{position:absolute;bottom:3px;left:24px;width:56px;height:57px;border-radius:48% 48% 42% 42%;background:linear-gradient(135deg,#fff 4%,#e9e9e9 55%,#bdbdbd);box-shadow:inset -7px -5px 0 #00000012,inset 5px 4px 0 #fff}
@@ -77,9 +76,8 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 <div id="study-cat" aria-live="polite">
   <div class="speech" id="cat-speech">هطلع مياو أمك… كمل مذاكرة 🐾</div>
   <button class="cat-button" id="cat-button" type="button" aria-label="اضغط على القطة">
-    <span class="cat-shadow"></span><span class="tail"></span>
-    <span class="cat-body"></span><span class="arm l"></span><span class="arm r"></span><span class="paw l"></span><span class="paw r"></span>
-    <span class="cat-head"><span class="ear left"></span><span class="ear right"></span><span class="eye left"></span><span class="eye right"></span><span class="muzzle"></span><span class="mouth"></span><span class="whiskers l"></span><span class="whiskers r"></span></span>
+    <iframe class="cat-3d-view" title="Realistic Sitting Cat 3D Model" src="https://sketchfab.com/models/61c724c6c0fb43cba6ff19a934e0b212/embed?autostart=1&amp;transparent=1&amp;ui_controls=0&amp;ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy"></iframe>
+    <span class="cat-tears" aria-hidden="true"><i></i><i></i></span>
   </button>
 </div>
 
