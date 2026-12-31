@@ -30,16 +30,26 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
 #study-cat .cat-shadow{position:absolute;bottom:0;width:66px;height:9px;border-radius:50%;background:#00000018;filter:blur(3px)}
 #study-cat .speech{position:absolute;right:82px;bottom:70px;width:max-content;max-width:min(230px,65vw);padding:10px 13px;border-radius:14px 14px 3px 14px;background:#171717;color:#fff;font:700 12px/1.5 'DM Sans',sans-serif;box-shadow:0 5px 18px #0002;opacity:0;transform:translateY(8px) scale(.92);transform-origin:bottom right;transition:.2s;pointer-events:none}
 #study-cat.show-message .speech{opacity:1;transform:translateY(0) scale(1)}
-#study-cat.dance .cat-button{animation:cat-dance .48s ease-in-out 4}
+#study-cat .arm{position:absolute;z-index:2;bottom:43px;width:17px;height:37px;border-radius:12px;background:linear-gradient(90deg,#c9c9c9,#fff 45%,#ddd);transform-origin:50% 12%;box-shadow:inset 0 -2px 3px #00000012}
+#study-cat .arm.l{left:17px;transform:rotate(28deg)}
+#study-cat .arm.r{right:17px;transform:rotate(-28deg)}
+#study-cat .arm:after{content:"";position:absolute;bottom:-3px;left:-2px;width:20px;height:14px;border-radius:50%;background:#f7f7f7;box-shadow:inset 0 -2px 2px #00000012}
+#study-cat.dance .cat-button{animation:cat-dance .62s ease-in-out 4}
+#study-cat.dance .cat-body{animation:cat-upright .62s ease-in-out 4;transform-origin:50% 90%}
+#study-cat.dance .arm.l{animation:arm-up-left .62s ease-in-out 4}
+#study-cat.dance .arm.r{animation:arm-up-right .62s ease-in-out 4}
 #study-cat.cry .cat-button{animation:cat-cry .55s ease-in-out 3}
 #study-cat.cry .eye{height:5px;top:28px}
 #study-cat.cry .mouth{border:0;border-top:2px solid #555;border-radius:50%;top:45px}
+#study-cat.cry .eye:after{content:"";position:absolute;top:5px;left:0;width:5px;height:10px;border-radius:60% 40% 65% 65%;background:#69bdf4;box-shadow:0 1px 2px #2586c8;animation:eye-tear .8s ease-in infinite}
 #study-cat.dance .tail{animation:tail-wag .25s ease-in-out 8 alternate}
-#study-cat.cry:after{content:"💧";position:absolute;top:28px;right:12px;font-size:16px;animation:tear-fall .7s ease 2}
-@keyframes cat-dance{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-13deg) translateY(-9px)}50%{transform:rotate(13deg) translateY(-5px)}75%{transform:rotate(-8deg) translateY(-11px)}}
+@keyframes cat-dance{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-8deg) translateY(-5px)}40%{transform:rotate(8deg) translateY(-12px)}60%{transform:rotate(-8deg) translateY(-7px)}80%{transform:rotate(8deg) translateY(-12px)}}
+@keyframes cat-upright{0%,100%{transform:scaleY(1) translateY(0)}25%,75%{transform:scaleY(1.22) translateY(-5px)}50%{transform:scaleY(1.28) translateY(-7px)}}
+@keyframes arm-up-left{0%,100%{transform:rotate(28deg)}25%,75%{transform:rotate(-145deg) translateY(-4px)}50%{transform:rotate(-165deg) translateY(-7px)}}
+@keyframes arm-up-right{0%,100%{transform:rotate(-28deg)}25%,75%{transform:rotate(145deg) translateY(-4px)}50%{transform:rotate(165deg) translateY(-7px)}}
 @keyframes cat-cry{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-5deg)}75%{transform:translateX(5px) rotate(5deg)}}
 @keyframes tail-wag{to{transform:rotate(65deg)}}
-@keyframes tear-fall{0%{opacity:0;transform:translateY(-5px)}30%{opacity:1}100%{opacity:0;transform:translateY(18px)}}
+@keyframes eye-tear{0%{opacity:0;transform:translateY(0) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(17px) scale(1)}}
 @media(max-width:600px){#study-cat{right:7px;bottom:8px;transform:scale(.84);transform-origin:bottom right}}
 
 </style></head><body>
@@ -53,7 +63,7 @@ header{max-width:1120px;margin:auto;padding:36px 22px 22px}.eyebrow{color:#555;f
   <div class="speech" id="cat-speech">هطلع مياو أمك… كمل مذاكرة 🐾</div>
   <button class="cat-button" id="cat-button" type="button" aria-label="اضغط على القطة">
     <span class="cat-shadow"></span><span class="tail"></span>
-    <span class="cat-body"></span><span class="paw l"></span><span class="paw r"></span>
+    <span class="cat-body"></span><span class="arm l"></span><span class="arm r"></span><span class="paw l"></span><span class="paw r"></span>
     <span class="cat-head"><span class="ear left"></span><span class="ear right"></span><span class="eye left"></span><span class="eye right"></span><span class="muzzle"></span><span class="mouth"></span><span class="whiskers l"></span><span class="whiskers r"></span></span>
   </button>
 </div>
