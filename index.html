@@ -472,7 +472,7 @@ new GLTFLoader().load('./assets/maine-coon.glb', gltf => {
   model.position.sub(center);
   model.position.y -= box.min.y - center.y;
   const maxDim = Math.max(size.x,size.y,size.z);
-  model.scale.setScalar(1.12 / maxDim);
+  model.scale.setScalar(0.86 / maxDim);
   scene.add(model);
   mixer = new THREE.AnimationMixer(model);
   const idle = THREE.AnimationClip.findByName(gltf.animations,'Idle') || gltf.animations[0];
