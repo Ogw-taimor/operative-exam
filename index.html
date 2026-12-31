@@ -462,7 +462,7 @@ function resize(){
 new ResizeObserver(resize).observe(canvas);
 resize();
 
-new GLTFLoader().load('https://vinish-models.pages.dev/cats/persian.glb', gltf => {
+new GLTFLoader().load('./assets/maine-coon.glb', gltf => {
   model = gltf.scene;
   model.position.set(0,0,0);
   model.rotation.y = 0.08;
