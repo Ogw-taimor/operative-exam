@@ -177,6 +177,56 @@ const explanations=[
 'Direct rear positioning is suitable for lingual surfaces of mandibular anterior teeth for a right-handed operator.',
 'A pointed explorer can compress or injure sulcular tissue, producing an inaccurately shallow reading.'
 ];
+
+// True/False bank: answer index 0 = True, 1 = False.
+const TF=[
+["In class III cavities where esthetics is a priority, it is advisable to remove labial undermined enamel.",false,4],
+["If enamel is exceedingly friable, the cavo-surface angle must be trimmed to a stronger obtuse angle.",true,4],
+["Full bevel is not on the expense of retention.",false,4],
+["There is no harm to leave hard but discolored dentin found at a correct depth.",true,4],
+["Instruments used to prepare retentive features include hatchet excavators, angle formers, gingival margin trimmers, small tapering fissures, round or inverted cone burs.",true,3],
+["Retention can be provided by extensions onto the other side in compound cavities.",true,4],
+["Dovetail locks in compound cavities may be occlusal in posterior teeth and lingual or incisal in anterior teeth.",true,4],
+["Sharp pulpal line angles concentrate stresses and increase the tendency of the tooth to fracture.",true,4],
+["Rounding the axio-pulpal line angle in Class II amalgam restorations decreases tensile stress.",true,5],
+["Retention may be provided by undercuts in dentin.",true,4],
+["Removal of carious dentin that constitutes the floor of deep and moderately deep cavities is advisable.",false,4],
+["The strongest enamel wall, parallel with the rods, can only be produced by beveling the cavosurface angle.",false,4],
+["Designing the outline form with minimal exposure of the restoration surface provides mechanical failure.",false,4],
+["The box form can provide both resistance and retention.",true,4],
+["Enamel in angular grooves is weak and liable to fracture.",true,2],
+["It may be necessary to violate some cardinal principles of outline form.",true,4],
+["Cutting through the tooth and sudden constrictions in cavities concentrate stresses in the tooth.",true,4],
+["The mortise form provides resistance for both the tooth and restoration against fracture under masticatory forces.",true,4],
+["Retention form provides stability and at the same time prevents restoration fracture.",false,4],
+["A stress-bearing cavity margin should always be beveled to a strong obtuse angle, regardless of restorative material.",false,4],
+["Materials with low edge strength may fracture when finished into thin margins against obtuse or beveled cavosurface angles.",true,5],
+["The oblique ridge in upper first molars is always crossed during compound Class I cavity preparation.",false,4],
+["The cavity floor must be extended beyond the DEJ to detect lateral spread of caries.",true,2],
+["The floor in a simple Class I amalgam cavity must be parallel to the occlusal table while all axial walls converge occlusally.",false,5],
+["A dovetail retains a compound Class II amalgam restoration in an axial direction.",false,5],
+["Failure to provide independent proximal retention in a compound Class II gold inlay may result in isthmus fracture.",false,4],
+["A short bevel in a cast gold inlay is preferred over a long bevel in teeth with severe attrition.",false,4],
+["Undercuts could be obtained when the cavity exterior is narrower than its interior.",true,4],
+["Increasing cavity width increases the bulk of brittle restorations.",false,4],
+["Counter bevel means removal of 2 mm of the cusp tip of a weak cusp.",false,4],
+["In amalgam restorations, an acute cavosurface angle may fracture tooth structure while an obtuse one may fracture the restoration.",true,5],
+["Reverse bevel is done to prevent fracture of undermined enamel.",false,4],
+["Extension for retention means cavity extension into caries-immune areas.",false,4],
+["The axial wall is perpendicular to the long axis of the tooth and close to the pulp.",false,4],
+["Class II cavities are always compound.",false,4],
+["Line angles are formed by the junction of two walls and are named by combining the names of the walls.",true,4],
+["Class IV cavities are always complex.",true,4],
+["In Class I cavities, caries spread in enamel is conical with the base of the cone at the surface.",true,2],
+["The pulpal floor and gingival wall of Class II amalgam preparations should be perpendicular to the long axis of the tooth to prevent dislodgement.",false,5],
+["All undermined enamel should be removed in every cavity design with no exceptions.",false,4],
+["Rounding the axio-pulpal line angle in a Class II amalgam restoration is mandatory.",true,5],
+["In deep caries, removal of decay should precede outline form.",true,4],
+["After cavity preparation, the cavity is cleaned with alcohol.",false,4],
+["Occlusal convergence of cavity walls is an auxiliary retentive means in Class I amalgam cavity preparation.",false,5],
+["An amalgam cavity requires a beveled cavosurface angle.",false,5]
+];
+TF.forEach(([statement,truth,lec])=>{Q.push([statement,["True","False"],truth?0:1,lec]);explanations.push(truth?"Correct according to the supplied answer key.":"Incorrect according to the supplied answer key.");});
 function render(){const solve=document.querySelector('#solve-list'),key=document.querySelector('#key-list');solve.innerHTML='';key.innerHTML='';Q.forEach((q,i)=>{const [question,opts,ans,lec]=q;solve.insertAdjacentHTML('beforeend',card(q,i,false));key.insertAdjacentHTML('beforeend',card(q,i,true));});document.querySelector('#total').textContent=Q.length;document.querySelector('#progress').textContent='0 / '+Q.length+' answered';}
 function card(q,i,answered){const [question,opts,ans,lec]=q;return '<article class="question" data-lec="'+lec+'" id="'+(answered?'key':'q')+i+'"><div class="qtop"><span class="num">QUESTION '+String(i+1).padStart(2,'0')+' · '+L[lec]+'</span><span class="tag">MCQ</span></div><p class="qtext">'+question+'</p><div class="options">'+opts.map((o,j)=>'<label class="option '+(answered&&j===ans?'correct':'')+'"><input type="radio" name="q'+i+'" value="'+j+'" '+(answered?'disabled ':'')+(answered&&j===ans?'checked':'')+'><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'</div>'+(answered?'<div class="answer-key">Correct answer: '+String.fromCharCode(65+ans)+'. '+opts[ans]+'</div><div class="explain"><b>Explanation:</b> '+explanations[i]+'</div>':'<div class="explain" id="fb'+i+'" hidden></div>')+'</article>'}
 function populateFilters(){for(const id of ['lecture','lecture-key']){const el=document.getElementById(id);el.innerHTML='<option value="all">All lectures ('+Q.length+')</option>'+L.map((x,i)=>'<option value="'+i+'">'+x+' ('+Q.filter(q=>q[3]===i).length+')</option>').join('');el.addEventListener('change',()=>filter(id==='lecture'?'solve-list':'key-list',el.value));}}
