@@ -381,8 +381,30 @@ const OPERATIVE_ANSWERS_BATCH1=[
 ["How can tarnish and corrosion benefit the lifespan of an amalgam restoration?",["Increase surface hardness","Increase adaptation","Consume excess mercury","Reduce gamma II phase"],1,5],
 ["A bin-angle chisel has the formula 15-8-14. What is the angle of its cutting edge with the long axis of the shaft?",["1.5°","8°","14°","11°"],1,3],
 ];
+const BATCH1_WHY=[
+'A sharp axiopulpal angle concentrates tensile stress at the junction of the occlusal and proximal portions. Rounding this angle reduces the stress concentration and the risk of isthmus fracture.',
+'The DEJ is a pathway for lateral caries spread. Extending slightly beyond it helps identify lateral extension and unsupported enamel rather than leaving caries behind.',
+'Buccal and lingual walls should converge occlusally while mesial and distal walls diverge occlusally, so the enamel rods meet the margin in a supported direction and the CSA remains near 90°.',
+'If the caries and contact area are already at the pulpal-floor level, a separate proximal step is unnecessary; the preparation can include them directly at that level.',
+'A dentin ledge provides a supporting seat and resists rocking or wedging of the restoration under occlusal load.',
+'Selective caries removal removes infected dentin while preserving affected dentin when appropriate, especially near the pulp, to reduce the risk of exposure.',
+'Spherical alloy is recommended for pulp-capped teeth because it can be condensed with less pressure and adapts well around delicate areas and pins.',
+'A minimum thickness of about 2 mm gives amalgam sufficient bulk; the brittle material is vulnerable to fracture when it is too thin over a weak cusp.',
+'Amalgam remains useful because it has high compressive strength and tolerates substantial occlusal loading when properly supported.',
+'A reverse gingival bevel in cast gold creates a finish line and can provide a defined margin/retentive geometry; the design is appropriate for cast metal, not amalgam.',
+'A large round bur has relatively low cutting efficiency and can be used with controlled pressure to follow pulpal recessional lines and reduce the chance of overcutting.',
+'A finishing fissure bur can leave a rough enamel wall; it is intended for refinement of tooth structure, not to produce the smoothest enamel margin in every situation.',
+'Slight pulpal slanting of the axial wall increases amalgam bulk at the isthmus, improving resistance to fracture in this high-stress region.',
+'The premolar occlusal dovetail is the retention extension in the stated comparison; the molar dovetail is principally used as an extension for prevention in this lecture scheme.',
+'The DEJ is where caries commonly spreads laterally, so the small extension beyond it helps detect and include lateral caries spread.',
+'Mercury wets and reacts with alloy particles to form a workable plastic mass that can be packed and shaped as a direct metallic restoration at room temperature.',
+'Unicompositional high-copper lathe-cut alloy is suited to extensive Class I restorations because the lathe-cut particles can be condensed to achieve a dense, strong restoration.',
+'Lathe-cut particles provide resistance to condensation and help the operator build a firm proximal contact; the admixed high-copper formulation combines handling characteristics.',
+'Tarnish/corrosion products can deposit in marginal gaps and improve the seal between the restoration and tooth, reducing marginal leakage over time.',
+'In the 15-8-14 formula, the middle number is the blade angle; therefore the requested cutting-edge angle is 8°.'
+];
 const seenOperative = new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH1.forEach(q=>{const key=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative.has(key)){Q.push(q);seenOperative.add(key);explanations.push("Checked against the corresponding lecture section for this topic.");}});
+OPERATIVE_ANSWERS_BATCH1.forEach((q,batchIndex)=>{const key=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative.has(key)){Q.push(q);seenOperative.add(key);explanations.push(BATCH1_WHY[batchIndex]);}});
 
 const OPERATIVE_ANSWERS_BATCH2=[
 ["Which proximal contact dimension affects the outline form of the isthmus of a compound Class II cavity?",["Bucco-lingual width","Occluso-gingival height","Proximo-pulpal depth","Bucco-occlusal shift"],0,4],
@@ -406,8 +428,30 @@ const OPERATIVE_ANSWERS_BATCH2=[
 ["Why should an explorer not be used to measure gingival sulcus depth?",["It has a thick blade","Its tip is pointed and sharp","It is not graduated","It has a short blade"],1,3],
 ["Which hand cutting instrument may have only two numbers in its instrument formula?",["Enamel hatchet","Spoon excavator","Mono-angle chisel","Straight chisel"],3,3]
 ];
+const BATCH2_WHY=[
+'Isthmus width is planned in relation to the buccolingual width of the proximal contact so the preparation includes the contact area without unnecessary extension.',
+'An acute CSA leaves a thin, unsupported amalgam edge. Because amalgam has low edge strength, the margin is prone to fracture.',
+'In the 15-95-8-12 formula, the fourth number is the cutting-edge angle relative to the blade; the stated angle is 12°.',
+'The occluso-gingival height of the proximal contact determines how far gingivally the proximal box and its floor must extend to clear the contact.',
+'For axial retention, proximal grooves extend vertically from the gingival floor toward the pulpal floor, rather than spreading buccolingually.',
+'The reverse curves accommodate a broad buccal contact area together with caries extending lingually, allowing the outline to follow the contact and lesion.',
+'Lateral retention is obtained by extending the grooves buccally and lingually, so their walls resist lateral displacement.',
+'Site 2 identifies a proximal lesion; stage 2 indicates dentinal involvement without the lateral spread/depth extension associated with a more advanced stage.',
+'Site 1 is an occlusal pit/fissure lesion; stage 2 indicates dentinal involvement without lateral spread, giving code 1.2.',
+'A positive rake angle can make the bur aggressive and unstable during finishing; the thin blade may bend or break when used to plane an enamel wall.',
+'A small regular fissure bur is efficient for lateral extension because its elongated cutting surface can extend the cavity along the fissure direction.',
+'Slight pulpal slanting increases the thickness of amalgam at the isthmus and improves resistance to fracture under occlusal stress.',
+'Soft carious dentin close to the pulp is removed selectively to a soft endpoint, avoiding unnecessary excavation that could expose the pulp.',
+'Class IV lesions involve the proximal surface and incisal angle; they may involve two or more surfaces, so the preparation is compound or complex rather than simple.',
+'Elbow abduction greater than about 20° moves the operator away from a neutral posture and increases shoulder/neck strain.',
+'The 12 o’clock position is behind the patient and is the universal position that can be used by right- and left-handed operators.',
+'For a right-handed operator, the direct-rear position provides access and visibility to the lingual surfaces of mandibular anterior teeth.',
+'Hand instruments remain useful because they allow tactile feedback and precise, controlled cutting when refining cavity walls and removing selected tissue.',
+'An explorer has a pointed, sharp tip that can injure or compress sulcular tissues; a graduated periodontal probe is designed for sulcus-depth measurement.',
+'A straight chisel has a two-number formula because its blade is in line with the shaft and it does not require the additional angle descriptors used for more complex instruments.'
+];
 const seenOperative2=new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH2.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative2.has(k)){Q.push(q);seenOperative2.add(k);explanations.push("Checked against the corresponding lecture section for this topic.");}});
+OPERATIVE_ANSWERS_BATCH2.forEach((q,batchIndex)=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative2.has(k)){Q.push(q);seenOperative2.add(k);explanations.push(BATCH2_WHY[batchIndex]);}});
 
 const OPERATIVE_ANSWERS_BATCH3=[
 ["If you want to remove a deep carious dentin lesion with a rotary instrument, which tool should you choose?",["Finishing large round bur","Cutting small round bur","Finishing small fissure bur","Cutting large round bur"],3,3],
