@@ -450,14 +450,55 @@ const OPERATIVE_ANSWERS_BATCH3=[
 ["What is the benefit of cutting a dentin ledge in deep cavities with a rounded pulpal floor?",["Pulp protection","Prevents wedging action of restoration on weak cusps","Improves axial retention","Avoids cutting across pulpal recessional lines"],1,4],
 ["Which manipulative steps are omitted by the operator when using amalgam in a capsule?",["Squeezing and mulling","Proportioning and squeezing","Squeezing, mulling and pre-carving burnishing","Pre- and post-carving burnishing"],1,5]
 ];
+const BATCH3_WHY=[
+'Use a large cutting round bur for bulk removal of deep carious dentin; finishing burs are designed for refinement, not efficient bulk excavation.',
+'A bur with about 6–8 blades and a zero rake angle provides an effective balance of cutting efficiency and control; increasing blade count generally shifts toward finishing.',
+'In the four-number formula, the fourth number describes the cutting-edge angle relative to the blade; it tells whether the cutting edge is perpendicular to the blade.',
+'The third number in the four-number formula is the blade length, not its width or angle.',
+'Enter through the thinnest enamel area with the smallest suitable rotary instrument to minimize unnecessary enamel removal and reduce the risk of unsupported enamel.',
+'Caries can advance through interprismatic substance, which provides a pathway parallel to the enamel rods; it is not because the rods themselves are less mineralized.',
+'Acid etching preferentially dissolves the interprismatic substance, creating microporosities that improve micromechanical retention.',
+'Enamel permeability allows fluoride ions to diffuse into enamel and support remineralization and increased resistance to acid attack.',
+'Vital dentin behaves visco-elastically: it deforms under load and partly recovers, contributing to the gripping effect around a restoration.',
+'Amalgam can mechanically engage the visco-elastic vital dentin; this is the material property the question is testing.',
+'A cervical wooden wedge presses the matrix band against the gingival margin, helping seal the gap and prevent excess amalgam from forming an overhang.',
+'Dentinal tubules are microscopic pathways; a biocompatible material should not readily penetrate them, so the intended choice is a molecular size larger than the tubule diameter.',
+'Tooth color is primarily the dentin color seen through the relatively translucent enamel; extrinsic stains can modify the appearance.',
+'Mechanical principles aim to retain the restoration against displacement while providing resistance to fracture under function; among these choices, maximum retention is the direct answer.',
+'The DEJ is a common route for lateral caries spread; extending slightly into dentin helps identify and remove undermined enamel and lateral extension of the lesion.',
+'Working from the periphery toward the center keeps the instrument away from the pulp-facing deepest area for as long as possible, reducing accidental removal of sensitive dentin and pulp exposure.',
+'Mapping occlusal contacts helps keep the tooth–restoration interface away from heavy contact points, reducing concentrated loading and marginal breakdown.',
+'Removing unsupported enamel prevents it from fracturing under function; unsupported enamel can also leave a plaque-retentive defect and compromise the margin.',
+'The supracrestal tissue attachment includes the junctional epithelium and connective-tissue attachment; violating it can trigger chronic inflammation and periodontal pocket formation.',
+'Labial undermined enamel may exceptionally be preserved in an esthetic Class III preparation when removing it would sacrifice visible facial enamel and compromise appearance; this is a case-specific exception.',
+'A gingival marginal trimmer is a modified chisel with a triple-beveled cutting edge and an oblique edge, allowing it to plane and bevel gingival enamel margins.',
+'An occluso-distal Class II cast-gold preparation needs two gingival marginal trimmers: one for the mesial and one for the distal gingival margin where applicable to the preparation design.',
+'An inverted cone bur has an end-cutting surface that engages dentin at its base; the stated distinction in this question is that its cutting action is confined to dentin rather than the enamel-cutting action of a fissure bur.',
+'A reverse gingival bevel leaves a thin, tapered amalgam edge at the gingival margin. Thin amalgam has poor edge strength and is prone to fracture under occlusal loading.',
+'After establishing the outline form, remove the remaining carious dentin. This sequence lets the operator define access and margins before selectively excavating the lesion.',
+'Proximal axial grooves extending to the cavosurface margin are characteristic retention features for a cast restoration such as cast gold; amalgam grooves are placed within dentin and do not extend out to the margin.',
+'Counter-beveling removes the weakened cusp tip and creates a finish line for a cast metal restoration; it is not the usual margin design for amalgam or bonded composite.',
+'A proximal step lets the preparation include defective tissue or the contact area even when it lies apical to the level of the pulpal floor; it is a design response to lesion/contact position.',
+'When an oblique ridge is thin and likely to fracture, connecting the occlusal cavities in a non-bonded preparation avoids leaving a fragile bridge of tooth structure that could break under function.',
+'Without independent proximal retention, the proximal segment can move or rotate relative to the occlusal portion; repeated loading transfers stress to the isthmus and may lead to amalgam fracture there.',
+'Excavators allow controlled tactile removal of soft infected dentin. A rotary bur can remove sound dentin along with the carious tissue and is less selective near the pulp.',
+'Convenience form provides sufficient access and visibility for instruments, caries removal, matrix placement and insertion/condensation of the restorative material.',
+'Rounding or beveling the axiopulpal line angle reduces stress concentration and protects the tooth/restoration from fracture; that is a resistance-form feature.',
+'Amalgam is generally finished and polished at a later appointment, commonly after about 24 hours, when it has developed greater strength than immediately after placement.',
+'A CSA below 90° creates a thin, unsupported amalgam margin. Amalgam has low edge strength, so that thin margin is likely to chip or fracture.',
+'Mulling works the triturated amalgam mass, making it more homogeneous and cohesive and improving its handling/workability.',
+'Condensing in small increments adapts amalgam closely to cavity walls and margins and reduces voids compared with placing one large mass.',
+'A dentin ledge provides a seat/stop that counters the wedging forces exerted by the restoration on weakened cusps, helping protect them from fracture.',
+'Capsules contain pre-proportioned alloy and mercury and are mechanically triturated; therefore the operator does not manually proportion or squeeze the mix.'
+];
 const seenOperative3=new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH3.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative3.has(k)){Q.push(q);seenOperative3.add(k);explanations.push("Checked against the corresponding lecture section for this topic.");}});
+OPERATIVE_ANSWERS_BATCH3.forEach((q,batchIndex)=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative3.has(k)){Q.push(q);seenOperative3.add(k);explanations.push(BATCH3_WHY[batchIndex] || 'The selected feature is the one that fulfills the stated mechanical or biological requirement; review the related principle in the lecture before memorizing the answer.');}});
 function render(){const solve=document.querySelector('#solve-list'),key=document.querySelector('#key-list');solve.innerHTML='';key.innerHTML='';Q.forEach((q,i)=>{const [question,opts,ans,lec]=q;solve.insertAdjacentHTML('beforeend',card(q,i,false));key.insertAdjacentHTML('beforeend',card(q,i,true));});document.querySelector('#total').textContent=Q.length;document.querySelector('#progress').textContent='0 / '+Q.length+' answered';}
 function card(q,i,answered){
   const [question,opts,ans,lec]=q;
   const tag=opts.length===2?'TRUE / FALSE':'MCQ';
   const options=opts.map((o,j)=>`<label class="option ${answered&&j===ans?'correct':''}"><input type="radio" name="q${i}" value="${j}" ${answered?'disabled ':''}${answered&&j===ans?'checked':''}><span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('');
-  const answer=answered?`<div class="answer-key">Correct answer: ${String.fromCharCode(65+ans)}. ${opts[ans]}</div><div class="explain"><b>Explanation:</b> ${explanations[i]}</div>`:`<div class="explain" id="fb${i}" hidden></div>`;
+  const answer=answered?`<div class="answer-key">Correct answer: ${String.fromCharCode(65+ans)}. ${opts[ans]}</div><div class="explain"><b>Why this is correct:</b> ${explanations[i]}</div>`:`<div class="explain" id="fb${i}" hidden></div>`;
   return `<article class="question" data-lec="${lec}" id="${answered?'key':'q'}${i}"><div class="qtop"><span class="num">QUESTION ${String(i+1).padStart(2,'0')} · ${L[lec]}</span><span class="tag">${tag}</span></div><p class="qtext">${question}</p><div class="options">${options}</div>${answer}</article>`;
 }
 function populateFilters(){for(const id of ['lecture','lecture-key']){const el=document.getElementById(id);el.innerHTML='<option value="all">All lectures ('+Q.length+')</option>'+L.map((x,i)=>'<option value="'+i+'">'+x+' ('+Q.filter(q=>q[3]===i).length+')</option>').join('');el.addEventListener('change',()=>filter(id==='lecture'?'solve-list':'key-list',el.value));}}
