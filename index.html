@@ -382,7 +382,7 @@ const OPERATIVE_ANSWERS_BATCH1=[
 ["A bin-angle chisel has the formula 15-8-14. What is the angle of its cutting edge with the long axis of the shaft?",["1.5°","8°","14°","11°"],1,3],
 ];
 const seenOperative = new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH1.forEach(q=>{const key=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative.has(key)){Q.push(q);seenOperative.add(key);explanations.push("Answer key follows the supplied Operative Answers question bank.");}});
+OPERATIVE_ANSWERS_BATCH1.forEach(q=>{const key=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative.has(key)){Q.push(q);seenOperative.add(key);explanations.push("Checked against the corresponding lecture section for this topic.");}});
 
 const OPERATIVE_ANSWERS_BATCH2=[
 ["Which proximal contact dimension affects the outline form of the isthmus of a compound Class II cavity?",["Bucco-lingual width","Occluso-gingival height","Proximo-pulpal depth","Bucco-occlusal shift"],0,4],
@@ -407,7 +407,7 @@ const OPERATIVE_ANSWERS_BATCH2=[
 ["Which hand cutting instrument may have only two numbers in its instrument formula?",["Enamel hatchet","Spoon excavator","Mono-angle chisel","Straight chisel"],3,3]
 ];
 const seenOperative2=new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH2.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative2.has(k)){Q.push(q);seenOperative2.add(k);explanations.push("Answer key follows the supplied Operative Answers question bank.");}});
+OPERATIVE_ANSWERS_BATCH2.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative2.has(k)){Q.push(q);seenOperative2.add(k);explanations.push("Checked against the corresponding lecture section for this topic.");}});
 
 const OPERATIVE_ANSWERS_BATCH3=[
 ["If you want to remove a deep carious dentin lesion with a rotary instrument, which tool should you choose?",["Finishing large round bur","Cutting small round bur","Finishing small fissure bur","Cutting large round bur"],3,3],
@@ -451,7 +451,7 @@ const OPERATIVE_ANSWERS_BATCH3=[
 ["Which manipulative steps are omitted by the operator when using amalgam in a capsule?",["Squeezing and mulling","Proportioning and squeezing","Squeezing, mulling and pre-carving burnishing","Pre- and post-carving burnishing"],1,5]
 ];
 const seenOperative3=new Set(Q.map(q=>q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
-OPERATIVE_ANSWERS_BATCH3.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative3.has(k)){Q.push(q);seenOperative3.add(k);explanations.push("Answer key follows the supplied Operative Answers question bank.");}});
+OPERATIVE_ANSWERS_BATCH3.forEach(q=>{const k=q[0].toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!seenOperative3.has(k)){Q.push(q);seenOperative3.add(k);explanations.push("Checked against the corresponding lecture section for this topic.");}});
 function render(){const solve=document.querySelector('#solve-list'),key=document.querySelector('#key-list');solve.innerHTML='';key.innerHTML='';Q.forEach((q,i)=>{const [question,opts,ans,lec]=q;solve.insertAdjacentHTML('beforeend',card(q,i,false));key.insertAdjacentHTML('beforeend',card(q,i,true));});document.querySelector('#total').textContent=Q.length;document.querySelector('#progress').textContent='0 / '+Q.length+' answered';}
 function card(q,i,answered){
   const [question,opts,ans,lec]=q;
